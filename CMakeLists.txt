@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 4.3.1)
 project(DefinitelyNotPlagiarized)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -10,4 +10,8 @@ add_executable(DefinitelyNotPlagiarized main.cpp
         Battle.h
         BattleState.h
         BattleInterface.h
+        main.cpp
+        main.cpp
+        main.cpp
+        main.cpp
 )

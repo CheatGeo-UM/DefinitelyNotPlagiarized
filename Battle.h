@@ -34,19 +34,20 @@ private:
         history.push_back(s);
     }
 
-    void takeTurn(Creature* a, Creature* d, bool& defending) {
+    void takeTurn(Creature* a, Creature* d, bool& defenseUp, bool& defending) {
         const auto& moves = a->getMoves();
         int choice;
 
         cout << "\n" << a->getName() << "'s turn!\n"
              << "1. " << moves[0].getName() << " (Attack)\n"
              << "2. " << moves[1].getName() << " (Defend)\n"
+             << "3. " << moves[2].getName() << " (Heal)\n"
              << "Choose: ";
 
-        while (!(cin >> choice) || (choice != 1 && choice != 2)) {
+        while (!(cin >> choice) || (choice != 1 && choice != 2 && choice != 3)) {
             cin.clear();
             cin.ignore(10000, '\n');
-            cout << "Enter 1 or 2: ";
+            cout << "Enter 1, 2, or 3: ";
         }
 
         MoveSet m = moves[choice - 1];
@@ -55,21 +56,31 @@ private:
 
         if (choice == 2) {
             a->boostDefense(m.getDefense());
-            defending = true;
-        } else {
-            int damage = m.getAttack();
+            defenseUp = true;
+            cout << a->getName() << " raised its defenses!\n";
+        }
+        if (choice == 3) {
+            int recover = m.getHeal();
+            cout << a->getName() << " recovered " << recover << " health!\n";
+            a->heal(recover);
+        }
+        else {
+            int creatureAttack = a->getAttack();
+            int movePower = m.getAttack();
+            int damage = movePower + creatureAttack/2;
 
             if (effective(a->getSpecies(), d->getSpecies())) {
                 damage *= 2;
                 cout << "Super effective!\n";
             }
 
-            if (defending) {
+            if (defending && choice == 1) {
                 damage /= 2;
                 defending = false;
-                cout << d->getName() << " blocks half the damage!\n";
+                cout << d->getName() << " blocks half of the damage!\n";
             }
-
+            damage = damage - d->getDefense();
+            if (damage <= 0) damage = 1;
             d->takeDamage(damage);
         }
 
@@ -104,9 +115,9 @@ public:
                 saveState();
 
                 if (turns.top() == 1)
-                    takeTurn(player, enemy, eDefending);
+                    takeTurn(player, enemy, pDefending, eDefending);
                 else
-                    takeTurn(enemy, player, pDefending);
+                    takeTurn(enemy, player, eDefending, pDefending);
 
                 turns.pop();
             }

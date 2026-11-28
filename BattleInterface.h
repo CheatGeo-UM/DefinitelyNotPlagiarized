@@ -10,9 +10,12 @@ class BattleInterface {
 private:
     // ARRAY: Provides the three available creature choices.
     SubCreature creatures[3] = {
-        {"Flameling", "Fire", 18, 12, 16, "Flame Burst", 6, "Flame Shield"},
-        {"Leafling", "Grass", 14, 18, 12, "Vine Strike", 5, "Nature Guard"},
-        {"Aquafin", "Water", 16, 14, 18, "Water Jet", 7, "Aqua Shield"}
+        {"Flameling", "Fire", 8, 8, 14, "Flame Burst", 6,
+            "Flame Shield", 3,"Flame Heal", 5},
+        {"Leafling", "Grass", 6, 12, 12, "Vine Strike", 5,
+            "Nature Guard", 5, "Root Recover", 4},
+        {"Aquafin", "Water", 7, 10, 16, "Jet Stream", 7,
+            "Aqua Shield", 4, "Soothing Water", 6},
     };
 
     SubCreature* chooseCreature(int player) {
