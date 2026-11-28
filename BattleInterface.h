@@ -6,7 +6,7 @@
 #include "SubCreature.h"
 #include "Battle.h"
 
-class BattleInterface {// Stephen Schisler note: This file, the explonation file (to add what I have done and found so far), and the cmake list (so it would work on my computer) are the only files that I have touched.
+class BattleInterface {// Stephen Schisler note: This file, the explanation file (to add what I have done and found so far), and the cmake list (so it would work on my computer) are the only files that I have touched.
 private:
     // ARRAY: Provides the three available creature choices.
     SubCreature creatures[5] = {
@@ -172,27 +172,21 @@ private:
 
 public:
     void start() {
+
         cout << "===== BATTLE SIMULATOR =====\n";
 
-        // Independent creature choices for each player
-        SubCreature playerCreatures[5] = {// testing this to see if this is responsible for the crashing issue after both players pick to use merged creatures
-            creatures[0], creatures[1], creatures[2], creatures[3], creatures[4]
-        };// program still works the same as before without using the merge mechanic (minus some text changes)
-        SubCreature enemyCreatures[5] = {
-            creatures[0], creatures[1], creatures[2], creatures[3], creatures[4]
-        };// this ALMOST works with the merge mechanic, but the entries are being overwritten somewhere, and I just can't seem to find them. some assistance to find them would be greatly appreciated
-
+        // Let both players finish selecting their creatures first.
         SubCreature* p = chooseCreature(1);
-        int pIndex = p - creatures;
-
         SubCreature* e = chooseCreature(2);
-        int eIndex = e - creatures;
 
-        // Give each player an independent creature object
-        SubCreature player = playerCreatures[pIndex];
-        SubCreature enemy = enemyCreatures[eIndex];
+        // Copy the selected creatures AFTER merging is complete.
+        // This preserves the newly generated names and stats.
+        SubCreature player = *p;
+        SubCreature enemy = *e;
 
+        // Start the battle with independent creature objects.
         Battle battle(&player, &enemy);
+
         battle.startBattle();
     }
 };
