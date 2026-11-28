@@ -39,3 +39,23 @@ Stack: Used in Battle to determine and manage the order in which players take th
 
 4. Conclusion
 The Battle Simulator combines object-oriented programming principles with a simple turn-based battle system. Its class structure separates creature information, move management, battle mechanics, and player interaction into individual components.
+
+vvv (inclusions, finds, and changes from Stephen Schisler start here) vvv
+
+* Changed the name of the Fire creature from Flameling to Flamelit.
+
+* (note) found an error for the creature selection screen for the case when the player doesn't enter any value in their selection (haven't had time to look into this more)
+
+* Added the Merge mechanic
+-(allows the player to choose two of the existing creatures, and put them together)
+-(this new creature gains the two selected creatures stats in varying ways:
+the new creature gains the 1st creatures beginning part of their name (Flame, Leaf, Aqua), attack stat, and attacking move
+they also gain the 2nd creatures ending part of their name (lit, ling, fin), defence stat, and defending move
+OLD: the speed stat of the new creature is the average of the two selected creatures (this method may need fine tuneing, since I am not sure if this code has a way to handle a speed tie)
+(OLD: current idea for how to handle speed: take the 2 creature speeds and avarage them. if the 2nd creature is slower than the 1st, lower the speed by one. if the 2nd creature is faster, then add 1 instead)
+(secondary simpler idea: use the speed of the 2nd creature to counteract using the type of just the 1st creature)
+)
+-(Scraped (at least for now): their type becomes also duel typed, using both original creatures types at once) (this one may or may not stick around)(will most likly just use the type of the 1st creature selected)
+-(note: the specifics of this are subject to change)
+
+^^^ (inclusions, finds, and changes from Stephen Schisler end here) ^^^
