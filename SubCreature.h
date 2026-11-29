@@ -12,10 +12,12 @@ private:
 
 public:
     SubCreature(string n, string t, int a, int d, int s,
-                string attackName, int power, string defenseName)
+                string attackName, int power, string defenseName, int defenseIncrease, string healName, int recoverAmount, string specialName)
         : Creature(n, a, d, s), type(t) {
         addMove(MoveSet(attackName, power, 0, 0));
-        addMove(MoveSet(defenseName, 0, 0, 3));
+        addMove(MoveSet(defenseName, 0, 0, defenseIncrease));
+        addMove(MoveSet(healName, 0, recoverAmount, 0));
+        addMove(MoveSet(specialName, power, recoverAmount, defenseIncrease));
     }
     // POLYMORPHISM: Overrides the parent's virtual function.
     string getSpecies() const override { return type; }
