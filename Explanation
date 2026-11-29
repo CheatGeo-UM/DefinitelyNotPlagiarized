@@ -74,3 +74,36 @@ OLD: the speed stat of the new creature is the average of the two selected creat
 -(note: the specifics of this are subject to change)
 
 ^^^ (inclusions, finds, and changes from Stephen Schisler end here) ^^^
+
+George's commits:
+Battle.h changes:
+1. Added in two new member variables to line 18, int pSpecialCount = 0 and eSpecialCount = 0. These are used in the takeTurn functions on lines 38, 165, and 167.
+2. Added in int& specialCount to line 38, added in special count++ to line 41, and added in pSpecialCount and eSpecialCount to lines 165 and 167 respectively.
+3. Added in new option for Special move to line 47.
+4. Updated lines 50, 53-58 and various other lines throughout 64 up to 134 to allow combat to flow properly. Changes to text output still may be required and future updates may change combat options even further.
+
+BattleInterface.h Changes:
+1. Added in specialNames to SubCreature creatures [3], changing lines 13-18 slightly to reflect update to SubCreature in SubCreature.h.
+
+SubCreature.h Changes:
+1. Added in string specialName to line 15, to allow for option 4 specialName in moveset options.
+2. Added in Moveset on line 20 to allow for Special Moves to be usable by creatures.
+
+Miscellaneous:
+1. Future balancing and changes may be needed for creatures and name changes to certain moves will most likely happen in a future update.
+2. Currently, while slightly more complex, the flow of battle feels less like a one-sided, rock, paper, scissors competition that is drawn out even when you know you will lose.
+
+Battle.h changes:
+1. Line 37 - Changed takeTurn function to better implement keeping track of defense between player creature and enemy creature. Further changes for this also happened to if on lines 57-61, 77-81, and 118/120.
+
+2. Added in healing move choice, recovery, and natural defense and attack into if chain from lines 67-84.
+
+BattleInterface.h Changes:
+1. Updated lines 13-18 to make defense increases unique to each creature, add in healing name and recoverAmount, and adjust attack and defense base points for each creature. More changes will probably be implemented in the future as well.
+
+SubCreature.h Changes:
+1. Added in defenseIncrease, healName, and recoverAmount to line 15 for SubCreatures to allow changes in BattleInterface.h.
+2. Added in new variables to lines 18 and 19.
+
+Explanation
+1. Added in spaces between lines and made some lines shorter by extending the number of lines they had, for better readability on screens of varying sizes.
