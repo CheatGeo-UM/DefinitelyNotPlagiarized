@@ -10,4 +10,8 @@ add_executable(DefinitelyNotPlagiarized main.cpp
         Battle.h
         BattleState.h
         BattleInterface.h
+        main.cpp
+        main.cpp
+        main.cpp
+        main.cpp
 )

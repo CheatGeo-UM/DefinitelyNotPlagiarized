@@ -1,22 +1,37 @@
 1. UML Class Diagram Explanation
-The UML class diagram represents the structure of the Battle Simulator and illustrates how the six classes interact with one another. Each class is divided into three sections: its name, attributes (variables), and methods (functions). The diagram also uses symbols to indicate access levels, with + representing public members and - representing private members.
-The Creature class acts as the abstract parent class. It contains the shared attributes and functions that define a creature, including its name, health, attack, defense, speed, and available moves. It also contains two pure virtual functions, getSpecies() and useSpecialAbility(), which must be implemented by any derived class.
+The UML class diagram represents the structure of the Battle Simulator and illustrates how the six classes interact with one another.
+Each class is divided into three sections: its name, attributes (variables), and methods (functions).
+The diagram also uses symbols to indicate access levels, with + representing public members and - representing private members.
+
+The Creature class acts as the abstract parent class. It contains the shared attributes and functions that define a creature, including its name, health, attack, defense, speed, and available moves.
+It also contains two pure virtual functions, getSpecies() and useSpecialAbility(), which must be implemented by any derived class.
+
 The SubCreature class inherits from Creature and represents the individual creatures available to players. It adds a type attribute and implements the two pure virtual functions inherited from its parent.
-The MoveSet class stores information about each creature's moves, including their names, attack damage, healing, and defensive boosts. It also demonstrates operator overloading and contains the friend function used to check whether creatures have fainted.
-The Battle class manages the actual battle simulation. It stores pointers to the two participating creatures, tracks their defensive states, and maintains a history of previous battle states. It also contains the functions responsible for determining type effectiveness, processing turns, and checking for a winner.
+
+The MoveSet class stores information about each creature's moves, including their names, attack damage, healing, and defensive boosts.
+It also demonstrates operator overloading and contains the friend function used to check whether creatures have fainted.
+
+The Battle class manages the actual battle simulation. It stores pointers to the two participating creatures, tracks their defensive states, and maintains a history of previous battle states.
+It also contains the functions responsible for determining type effectiveness, processing turns, and checking for a winner.
+
 The BattleState class stores information about the players' health and defense during a battle. It allows the Battle class to access its private attributes through a friend class relationship.
+
 Finally, the BattleInterface class handles the user-facing portion of the program. It provides the three available creature choices and allows both players to independently select their creatures before starting a battle.
 The relationships between these classes demonstrate inheritance, association, and dependency. Together, they provide the structure needed for the program to function.
 
 2. How the Program Works
 When the program starts, main.cpp creates an instance of the BattleInterface class and calls its start() function. This launches the simulator and displays the available creatures to the first player.
 Each player can choose between three different creatures:
+
 Flameling (Fire): Attack 18, Defense 12, Speed 16.
 Leafling (Grass): Attack 14, Defense 18, Speed 12.
 Aquafin (Water): Attack 16, Defense 14, Speed 18.
+
 Each creature starts with 30 health points. Once both players have made their selections, the program creates a Battle object and passes the selected creatures into it.
 The Battle class then determines which player goes first based on their creature's speed. The faster creature attacks first, while the slower creature takes its turn afterward.
-During each turn, players can choose between two moves: an attacking move or a defensive move. Attacking moves deal between 5 and 7 base damage, with double damage dealt when attacking a creature that is weak to that particular type. The type advantages follow the traditional Fire, Grass, and Water triangle.
+
+During each turn, players can choose between two moves: an attacking move or a defensive move.
+Attacking moves deal between 5 and 7 base damage, with double damage dealt when attacking a creature that is weak to that particular type. The type advantages follow the traditional Fire, Grass, and Water triangle.
 Defensive moves increase the creature's defense stat by 3, up to a maximum of 20, and allow it to halve the damage from the next incoming attack.
 After each round, the program displays both creatures' remaining health. This continues until one creature reaches zero health, at which point the battle ends and the surviving creature is declared the winner.
 
@@ -59,3 +74,36 @@ OLD: the speed stat of the new creature is the average of the two selected creat
 -(note: the specifics of this are subject to change)
 
 ^^^ (inclusions, finds, and changes from Stephen Schisler end here) ^^^
+
+George's commits:
+Battle.h changes:
+1. Added in two new member variables to line 18, int pSpecialCount = 0 and eSpecialCount = 0. These are used in the takeTurn functions on lines 38, 165, and 167.
+2. Added in int& specialCount to line 38, added in special count++ to line 41, and added in pSpecialCount and eSpecialCount to lines 165 and 167 respectively.
+3. Added in new option for Special move to line 47.
+4. Updated lines 50, 53-58 and various other lines throughout 64 up to 134 to allow combat to flow properly. Changes to text output still may be required and future updates may change combat options even further.
+
+BattleInterface.h Changes:
+1. Added in specialNames to SubCreature creatures [3], changing lines 13-18 slightly to reflect update to SubCreature in SubCreature.h.
+
+SubCreature.h Changes:
+1. Added in string specialName to line 15, to allow for option 4 specialName in moveset options.
+2. Added in Moveset on line 20 to allow for Special Moves to be usable by creatures.
+
+Miscellaneous:
+1. Future balancing and changes may be needed for creatures and name changes to certain moves will most likely happen in a future update.
+2. Currently, while slightly more complex, the flow of battle feels less like a one-sided, rock, paper, scissors competition that is drawn out even when you know you will lose.
+
+Battle.h changes:
+1. Line 37 - Changed takeTurn function to better implement keeping track of defense between player creature and enemy creature. Further changes for this also happened to if on lines 57-61, 77-81, and 118/120.
+
+2. Added in healing move choice, recovery, and natural defense and attack into if chain from lines 67-84.
+
+BattleInterface.h Changes:
+1. Updated lines 13-18 to make defense increases unique to each creature, add in healing name and recoverAmount, and adjust attack and defense base points for each creature. More changes will probably be implemented in the future as well.
+
+SubCreature.h Changes:
+1. Added in defenseIncrease, healName, and recoverAmount to line 15 for SubCreatures to allow changes in BattleInterface.h.
+2. Added in new variables to lines 18 and 19.
+
+Explanation
+1. Added in spaces between lines and made some lines shorter by extending the number of lines they had, for better readability on screens of varying sizes.
