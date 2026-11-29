@@ -19,7 +19,6 @@ private:
 
     bool hasMerged = false; //  a new private member variable, because I don't know how else to ge this value to not reset upon having the 2nd player get their turn to pick a creature
 
-
     SubCreature* chooseCreature(int player) {
         int choice = 0;
         int iteration = 0;

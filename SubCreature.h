@@ -2,7 +2,6 @@
 #define DEFINITELYNOTPLAGIARIZED_SUBCREATURE_H
 #ifndef SUBCREATURE_H
 #define SUBCREATURE_H
-
 #include "Creature.h"
 
 // INHERITANCE: SubCreature inherits the attributes and functions of Creature.

@@ -180,6 +180,5 @@ public:
              << " wins!\n";
     }
 };
-
 #endif
 #endif //DEFINITELYNOTPLAGIARIZED_BATTLE_H
