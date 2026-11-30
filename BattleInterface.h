@@ -54,7 +54,6 @@ private:
 
         cout << "Choice: ";
 
-
         while (!(cin >> choice) || choice < 1 || choice > 4) { // will either be changed to choice > 4 or choice >= 3.
             cin.clear();
             cin.ignore(10000, '\n');
