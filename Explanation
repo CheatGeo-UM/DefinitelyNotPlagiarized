@@ -19,20 +19,28 @@ The BattleState class stores information about the players' health and defense d
 Finally, the BattleInterface class handles the user-facing portion of the program. It provides the three available creature choices and allows both players to independently select their creatures before starting a battle.
 The relationships between these classes demonstrate inheritance, association, and dependency. Together, they provide the structure needed for the program to function.
 
+Adding in this later, after the Item class was implemented. It allows item usage by the creatures during their turns, acting as separate vectors for each,
+so they can have their own supply of items available during the battle.
+
 2. How the Program Works
 When the program starts, main.cpp creates an instance of the BattleInterface class and calls its start() function. This launches the simulator and displays the available creatures to the first player.
 Each player can choose between three different creatures:
 
-Flameling (Fire): Attack 18, Defense 12, Speed 16.
+Flamelit (Fire): Attack 18, Defense 12, Speed 16.
 Leafling (Grass): Attack 14, Defense 18, Speed 12.
 Aquafin (Water): Attack 16, Defense 14, Speed 18.
 
 Each creature starts with 30 health points. Once both players have made their selections, the program creates a Battle object and passes the selected creatures into it.
 The Battle class then determines which player goes first based on their creature's speed. The faster creature attacks first, while the slower creature takes its turn afterward.
 
-During each turn, players can choose between two moves: an attacking move or a defensive move.
+During each turn, players can choose from five choices: an attacking move, a defensive move, a healing move, a special ability, or an item menu with three item choices.
 Attacking moves deal between 5 and 7 base damage, with double damage dealt when attacking a creature that is weak to that particular type. The type advantages follow the traditional Fire, Grass, and Water triangle.
 Defensive moves increase the creature's defense stat by 3, up to a maximum of 20, and allow it to halve the damage from the next incoming attack.
+Healing moves restores health to the creature when used, but cannot restore their health above the maximum of 30.
+Special abilities differ per creature, but each has a five turn charge counter, which increases with every other action taken.
+Flamelit deals damage and restores health to itself.
+Leafling ignores defense completely and bypasses the guard of the opposing creature (but doesn't get a super effective modifier).
+Aquafin deals damage, increases it's own defense, and blocks the next attack done to it, taking half damage.
 After each round, the program displays both creatures' remaining health. This continues until one creature reaches zero health, at which point the battle ends and the surviving creature is declared the winner.
 
 3. Programming Concepts Demonstrated
@@ -76,6 +84,7 @@ OLD: the speed stat of the new creature is the average of the two selected creat
 ^^^ (inclusions, finds, and changes from Stephen Schisler end here) ^^^
 
 George's commits:
+(11-28-2026)
 Battle.h changes:
 1. Added in two new member variables to line 18, int pSpecialCount = 0 and eSpecialCount = 0. These are used in the takeTurn functions on lines 38, 165, and 167.
 2. Added in int& specialCount to line 38, added in special count++ to line 41, and added in pSpecialCount and eSpecialCount to lines 165 and 167 respectively.
@@ -107,3 +116,38 @@ SubCreature.h Changes:
 
 Explanation
 1. Added in spaces between lines and made some lines shorter by extending the number of lines they had, for better readability on screens of varying sizes.
+
+George's commits:
+(11-29-2026)
+Battle.h Changes:
+1. Line 10: Added in #include "Item.h".
+2. Lines 19-20: Added in two new variables for item usage vector<Item> pItem and eItem.
+3. Added in multiple comments explaining what I have added and changed, including things I missed on prior commits.
+4. Line 45: Added in vector<Item>& items to allow for each player to have their own items.
+5. Lines 51-139: After much research, trial, and error, I implemented an item menu that allows each turn to use an item,
+or if either no items are available or a chosen item is unavailable, it returns the player to the combat menu to try again.
+If a non-item option is chosen, the creatures attacks function as normal and the loop implemented for items is bypassed with a break command.
+6. Line 141, 146, 165, 172, and 179: Moveset was commented out from line 141 and added to each other line within the
+creature attack/defense/heal/special sections. I kept having the program break when testing and implementing items into the program and
+suspected this might be part of it. May not cause problems anymore if it is restored, but I did not change it back to test it either.
+It functions fine as is.
+7. Lines 144-222: Changed the location of if (choices == 1 through 4) to be after choice == 5, which allowed for a while loop
+that doesn't skip turns if items are unavailable or chosen when none are left.
+8. Lines 226-232: Implemented a for loop that pushes the three items into vectors for both player and enemy turns.
+9. Lines 258 and 260: Added pItem vector and eItem vector to these lines respectively.
+
+BattleInterface.h Changes:
+1. Line 8: Added in #include "Item.h"
+2. Lines 21-28: Added in a [3] item array that will be used in Battle.h to allow item usage by player and enemy creatures.
+3. Lines 196-198: Added items vector to Battle battle to allow for Battle.h lines 258 and 260 to use items and track them separately.
+
+Item Class Implementation and Notes:
+1. I added a simple Item class that allows for the naming of items, giving them an item type, values and quantities.
+2. There are functions for each member variable that are usable to return functions, each set to constant so they cannot change things themselves.
+The only exception is void useItem(), which can reduce the quantity of an item when called.
+
+Explanation Changes:
+1. Lines 21-23: Added in a brief description of the Item class to Section 1.
+2. Line 29: Changed Flameling to Flamelit.
+3. Lines 39-43: Added in descriptions for Healing and Special moves, along with how each special move functions.
+4. Line 87: Added in the date associated with my commit comments.
