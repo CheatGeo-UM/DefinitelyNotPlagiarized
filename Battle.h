@@ -123,8 +123,11 @@ private:
                     cout << "You have " << items[itemChoice-1].getItemQuantity()
                          << " " << items[itemChoice-1].getItemName() << " left.\n";
                     if (itemChoice == 1) {
-                        cout << a->getName() << " recovered " << items[itemChoice-1].getItemValue() << " HP.\n";
+                        int oldHealth = a->getHealth();
                         a->heal(items[itemChoice-1].getItemValue());
+                        int actualRecovery = a->getHealth() - oldHealth;
+                        cout << a->getName() << " recovered "
+                             << actualRecovery << " HP.\n";
                     }
                     else if (itemChoice == 2) {
                         cout << a->getName() << " launched a " << items[itemChoice-1].getItemName()
@@ -185,7 +188,8 @@ private:
                 int recover;
                 int damage;
                 if (a->getSpecies() == "Fire" ) {
-                    d->boostDefense(d->getDefense() * - 0.5);
+                    int defenseReduction = d->getDefense() / 2;
+                    d->boostDefense(-defenseReduction);
                     damage = a->getAttack() + m.getAttack() - d->getDefense();
                     recover = m.getHeal();
                     if (damage <= 0) damage = 1;

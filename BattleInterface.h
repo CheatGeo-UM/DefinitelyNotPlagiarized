@@ -16,7 +16,7 @@ private:
         {"Aquafin", "Water", 16, 14, 18, "Water Jet", 7, "Aqua Shield"},
         {"Merged1", "None1", 16, 16, 16, "Attack1", 7, "Defence1"},
         {"Merged2", "None2", 16, 16, 16, "Attack2", 7, "Defence2"}
-    };// extra 2 slots now are being replaced correctly, and it doesn't crash, but the merged creatures stats and names are being overwritten again somewhere
+    }; // The final two slots store the merged creatures.
 
     //Array: Provides the item name, what type of it, value it will increase a stat by, and how many are available.
     Item items[3] = { // A hard coded array of three simple items for the programs.
@@ -75,8 +75,6 @@ private:
     void mergeCreatures(int player, int &iteration) { // Simpler version just for now (unless time isn't very favorable)
         int choice = 0;
         std::string firstCreature, secondCreature, mergedCreature;
-
-
         std::string Type, attackName, defenseName;
         int attackStat, defenseStat, speedStat, movePower;
 
@@ -95,9 +93,8 @@ private:
                  << " | Speed: " << creatures[i].getSpeed() << "\n";
         }
 
-
+        int firstChoice = choice;
         cout << "Choice: ";
-
 
         while (!(cin >> choice) || choice < 1 || choice > 3) {
             cin.clear();
@@ -141,15 +138,13 @@ private:
                  << " | Speed: " << creatures[i].getSpeed() << "\n";
         }
 
-
         cout << "Choice: ";
 
-
-        while (!(cin >> choice) || choice < 1 || choice > 3) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            cout << "Enter 1, 2, or 3: ";
-        }
+        while (!(cin >> choice) || choice < 1 || choice > 3 || choice == firstChoice) {
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout << "Choose a different creature (1, 2, or 3): ";
+               }
 
         if (choice == 1) { // reminder: merged creature 1 is in index 3, and the second is index 4 (the index directly after the 1st merged creture)
             secondCreature = "lit";
