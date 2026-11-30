@@ -14,4 +14,5 @@ add_executable(DefinitelyNotPlagiarized main.cpp
         main.cpp
         main.cpp
         main.cpp
+        Item.h
 )

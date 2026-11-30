@@ -5,6 +5,7 @@
 
 #include "SubCreature.h"
 #include "Battle.h"
+#include "Item.h"
 
 class BattleInterface {// Stephen Schisler note: This file, the explanation file (to add what I have done and found so far), and the cmake list (so it would work on my computer) are the only files that I have touched.
 private:
@@ -16,6 +17,14 @@ private:
         {"Merged1", "None1", 16, 16, 16, "Attack1", 7, "Defence1"},
         {"Merged2", "None2", 16, 16, 16, "Attack2", 7, "Defence2"}
     };// extra 2 slots now are being replaced correctly, and it doesn't crash, but the merged creatures stats and names are being overwritten again somewhere
+
+    //Array: Provides the item name, what type of it, value it will increase a stat by, and how many are available.
+    Item items[3] = { // A hard coded array of three simple items for the programs.
+                      // I took inspiration from the creatures above for how to do it and got it working with a bit of trial and error here and a lot in Battle.h.
+        {"Healing Potion", "Recovery", 20, 3},
+        {"Shot Put", "Attack", 10, 2},
+        {"Defense Booster", "Defense", 5, 1}
+    };
 
     bool hasMerged = false; //  a new private member variable, because I don't know how else to ge this value to not reset upon having the 2nd player get their turn to pick a creature
 
@@ -53,7 +62,7 @@ private:
         }
 
         if (choice == 4) {
-            // call for the new Murging Function
+            // call for the new Merging Function
             mergeCreatures(player, iteration);
             hasMerged = true;
             return &creatures[choice + iteration - 1]; // weird things happening here, come back later
@@ -184,7 +193,9 @@ public:
         SubCreature enemy = *e;
 
         // Start the battle with independent creature objects.
-        Battle battle(&player, &enemy);
+        Battle battle(&player, &enemy, items); // Added in items here to allow for items to be usable in Battle.h.
+                                                   // I don't think this breaks encapsulation, because it doesn't reveal anything about Battle's inner workings,
+                                                   // After reading the comment for Battle, I thought I should at least add comments.
 
         battle.startBattle();
     }
