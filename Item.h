@@ -1,24 +1,28 @@
 #ifndef DEFINITELYNOTPLAGIARIZED_ITEM_H
 #define DEFINITELYNOTPLAGIARIZED_ITEM_H
+
 #include <string>
 
 class Item {
 private:
-        // Private string and int variables for use with item implementation. I think this counts as Encapsulation.
-        string itemName, itemType;
-        int itemValue, itemQuantity;
-public: // These allow outside portions of the program to use the member variables here.
-        // Aside from useItem, none of these can change any of the values directly, though.
-        Item(string name, string type, int value, int quantity)
-                : itemName(name), itemType(type), itemValue(value), itemQuantity(quantity) {
+        std::string itemName;
+        std::string itemType;
 
-        }
+        int itemValue;
+        int itemQuantity;
 
-        string getItemName() const {
+public:
+        Item(std::string name, std::string type, int value, int quantity)
+            : itemName(name),
+              itemType(type),
+              itemValue(value),
+              itemQuantity(quantity) {}
+
+        std::string getItemName() const {
                 return itemName;
         }
 
-        string getItemType() const {
+        std::string getItemType() const {
                 return itemType;
         }
 
@@ -31,15 +35,14 @@ public: // These allow outside portions of the program to use the member variabl
         }
 
         bool checkQuantity() const {
-                if (itemQuantity < 1) {
-                        return false;
-                }
-                return true;
+                return itemQuantity > 0;
         }
 
         void useItem() {
-                itemQuantity--;
+                if (itemQuantity > 0) {
+                        itemQuantity--;
+                }
         }
 };
 
-#endif //DEFINITELYNOTPLAGIARIZED_ITEM_H
+#endif

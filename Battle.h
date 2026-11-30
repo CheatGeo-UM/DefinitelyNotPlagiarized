@@ -3,8 +3,12 @@
 #ifndef BATTLE_H
 #define BATTLE_H
 
+#include <iostream>
 #include <list>
 #include <stack>
+#include <string>
+#include <vector>
+
 #include "Creature.h"
 #include "BattleState.h"
 #include "Item.h"

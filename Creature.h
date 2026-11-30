@@ -3,9 +3,10 @@
 #ifndef CREATURE_H
 #define CREATURE_H
 
-#include <iostream>
-#include <vector>
 #include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
 #include "MoveSet.h"
 
 // ABSTRACT CLASS: Creature is a parent class that cannot be instantiated directly.
@@ -30,7 +31,7 @@ public:
     }
 
     void boostDefense(int amount) {
-        defense = min(20, defense + amount);
+        defense = max(0, min(20, defense + amount));
         cout << name << "'s defense is now " << defense << "!\n";
     }
 
