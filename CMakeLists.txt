@@ -11,8 +11,5 @@ add_executable(DefinitelyNotPlagiarized main.cpp
         BattleState.h
         BattleInterface.h
         main.cpp
-        main.cpp
-        main.cpp
-        main.cpp
         Item.h
 )

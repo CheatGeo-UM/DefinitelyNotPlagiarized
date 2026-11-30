@@ -201,6 +201,4 @@ public:
 };
 
 #endif
-
-
 #endif //DEFINITELYNOTPLAGIARIZED_BATTLEINTERFACE_H
