@@ -81,6 +81,7 @@ private:
         cout << "Player "<< player << ", You have chosen to merge two creatures.\n";
         cout << "The first creature you chose will determine their type, attack stat, and attacking move.\n";
 
+
         // For the 1st creature
         cout << "\nPlayer " << player << ", choose your 1st merging creature:\n";
 
@@ -101,19 +102,12 @@ private:
             cout << "Enter 1, 2, or 3: ";
         }
 
-        // Save the first selection AFTER the player has entered it.
+        // Save the first selection.
         int firstChoice = choice;
-        cout << "Choice: ";
 
-        while (!(cin >> choice) || choice < 1 || choice > 3) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            cout << "Enter 1, 2, or 3: ";
-        }
-
-        if (choice == 1) { // reminder: merged creature 1 is in index 3
+        // Determine the merged creature's type, attack, and attacking move.
+        if (choice == 1) {
             firstCreature = "Flame";
-            // the slots that the 1st creature change per entery is indexes 1, 2, 5, and 6
             Type = "Fire";
             attackStat = 18;
             attackName = "Flame Burst";
@@ -134,8 +128,9 @@ private:
             movePower = 7;
         }
 
-        //for the 2nd creature
+        // For the 2nd creature.
         cout << "The second creature you chose will determine their defence stat, defending move, and speed stat.\n";
+
         cout << "\nPlayer " << player << ", choose your 2nd merging creature:\n";
 
         for (int i = 0; i < 3; i++) {
@@ -150,14 +145,13 @@ private:
         cout << "Choice: ";
 
         while (!(cin >> choice) || choice < 1 || choice > 3 || choice == firstChoice) {
-                    cin.clear();
-                    cin.ignore(10000, '\n');
-                    cout << "Choose a different creature (1, 2, or 3): ";
-               }
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Choose a different creature (1, 2, or 3): ";
+        }
 
-        if (choice == 1) { // reminder: merged creature 1 is in index 3, and the second is index 4 (the index directly after the 1st merged creture)
+        if (choice == 1) {
             secondCreature = "lit";
-            // the slots that the 2nd creature change per entery is indexes 3, 4, and 7
             defenseStat = 12;
             speedStat = 16;
             defenseName = "Flame Shield";
@@ -177,7 +171,10 @@ private:
 
         mergedCreature = firstCreature + secondCreature;
 
-        creatures[3+iteration] = {mergedCreature, Type, attackStat, defenseStat, speedStat, attackName, movePower, defenseName};
+        creatures[3 + iteration] = {
+            mergedCreature, Type, attackStat, defenseStat, speedStat,
+            attackName, movePower, defenseName
+        };
         //iteration += 1;
     }
 
