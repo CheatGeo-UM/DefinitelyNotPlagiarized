@@ -81,11 +81,11 @@ private:
         cout << "Player "<< player << ", You have chosen to merge two creatures.\n";
         cout << "The first creature you chose will determine their type, attack stat, and attacking move.\n";
 
-        //for the 1st creature
+        // For the 1st creature
         cout << "\nPlayer " << player << ", choose your 1st merging creature:\n";
 
         for (int i = 0; i < 3; i++) {
-            cout << i + 1 << ". " << creatures[i].getName() // might try to add these to other parts of the function if I have time
+            cout << i + 1 << ". " << creatures[i].getName()
                  << " (" << creatures[i].getSpecies() << ")"
                  << " | HP: 30"
                  << " | Attack: " << creatures[i].getAttack()
@@ -93,6 +93,15 @@ private:
                  << " | Speed: " << creatures[i].getSpeed() << "\n";
         }
 
+        cout << "Choice: ";
+
+        while (!(cin >> choice) || choice < 1 || choice > 3) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Enter 1, 2, or 3: ";
+        }
+
+        // Save the first selection AFTER the player has entered it.
         int firstChoice = choice;
         cout << "Choice: ";
 
