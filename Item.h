@@ -42,6 +42,4 @@ public: // These allow outside portions of the program to use the member variabl
         }
 };
 
-
-
 #endif //DEFINITELYNOTPLAGIARIZED_ITEM_H
